@@ -1,0 +1,1815 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Le Cadeau des Dogues • Édition Spéciale Noël</title>
+  <!-- Google Fonts : Oswald pour l'impact sportif et Inter pour la lisibilité -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       VARIABLES & THÈME LOSC
+       ===================================================================== */
+    :root {
+      --navy-950: #070e1d;
+      --navy-900: #0b152b;
+      --navy-800: #111f3d;
+      --navy-700: #13213d;
+      --navy-600: #1c2f55;
+      --losc-red: #df1e26;
+      --losc-red-dark: #b8121b;
+      --losc-red-deep: #960d14;
+      --gold: #f5c542;
+      --gold-dark: #e6a817;
+      --white: #ffffff;
+      --slate: #cbd5e1;
+      --slate-muted: #94a3b8;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+      --font-display: 'Oswald', 'Arial Narrow', Impact, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --shadow-gold: 0 0 38px rgba(245, 197, 66, 0.35), 0 24px 60px rgba(184, 18, 27, 0.45);
+    }
+
+    /* Reset propre */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--navy-900);
+      color: var(--white);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Canvas des confettis en plein écran */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* =====================================================================
+       1. BANDEAU SUPÉRIEUR ROUGE
+       ===================================================================== */
+    .top-banner {
+      background: linear-gradient(90deg, var(--losc-red-dark) 0%, var(--losc-red) 50%, var(--losc-red-dark) 100%);
+      color: var(--white);
+      text-align: center;
+      padding: 9px 16px;
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      position: relative;
+      z-index: 50;
+    }
+
+    .top-banner .star {
+      color: var(--gold);
+      margin: 0 4px;
+    }
+
+    /* =====================================================================
+       2. BARRE DE NAVIGATION
+       ===================================================================== */
+    .navbar {
+      background: rgba(11, 21, 43, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .navbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-crest {
+      width: 44px;
+      height: 48px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+
+    .brand-title span {
+      color: var(--white);
+      font-weight: 500;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      background: rgba(19, 33, 61, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--slate);
+      transition: all 0.25s ease;
+    }
+
+    .status-pill.selected {
+      background: linear-gradient(135deg, rgba(223, 30, 38, 0.25), rgba(245, 197, 66, 0.18));
+      border-color: var(--gold);
+      color: var(--gold);
+      cursor: pointer;
+    }
+
+    .status-pill.selected:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 16px rgba(245, 197, 66, 0.35);
+    }
+
+    .gift-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid rgba(245, 197, 66, 0.35);
+      background: rgba(245, 197, 66, 0.08);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .gift-icon-btn:hover {
+      transform: translateY(-1px) scale(1.04);
+      background: rgba(245, 197, 66, 0.18);
+    }
+
+    /* =====================================================================
+       3. FOND STADE IMMERSIF & SECTION HERO
+       ===================================================================== */
+    .stadium-stage {
+      position: relative;
+      overflow: hidden;
+      padding-bottom: 64px;
+      background:
+        radial-gradient(ellipse 75% 45% at 50% 0%, rgba(28, 52, 102, 0.55) 0%, transparent 70%),
+        radial-gradient(circle at 12% 35%, rgba(223, 30, 38, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 88% 35%, rgba(245, 197, 66, 0.14) 0%, transparent 45%),
+        linear-gradient(180deg, #070e1d 0%, #0b152b 48%, #091326 100%);
+    }
+
+    /* Projecteurs du stade en CSS pur avec animation douce */
+    .spotlight {
+      position: absolute;
+      top: -120px;
+      width: 42vw;
+      height: 110%;
+      pointer-events: none;
+      opacity: 0.22;
+      filter: blur(26px);
+      transform-origin: top center;
+      animation: swayLight 9s ease-in-out infinite alternate;
+    }
+
+    .spotlight.left {
+      left: -8vw;
+      background: conic-gradient(from 140deg at 50% 0%, transparent 0deg, rgba(255, 255, 255, 0.45) 18deg, rgba(223, 30, 38, 0.25) 36deg, transparent 58deg);
+      transform: rotate(-18deg);
+    }
+
+    .spotlight.right {
+      right: -8vw;
+      background: conic-gradient(from 162deg at 50% 0%, transparent 0deg, rgba(245, 197, 66, 0.35) 18deg, rgba(255, 255, 255, 0.42) 38deg, transparent 58deg);
+      transform: rotate(18deg);
+      animation-delay: -4.5s;
+    }
+
+    @keyframes swayLight {
+      0% { opacity: 0.16; transform: rotate(-16deg); }
+      100% { opacity: 0.27; transform: rotate(-10deg); }
+    }
+
+    .spotlight.right {
+      animation-name: swayLightRight;
+    }
+
+    @keyframes swayLightRight {
+      0% { opacity: 0.16; transform: rotate(16deg); }
+      100% { opacity: 0.27; transform: rotate(10deg); }
+    }
+
+    /* Silhouette tribunes + pelouse SVG intégrée en fond */
+    .stadium-bg-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    /* Légers flocons/particules lumineuses */
+    .snow-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 12% 18%, rgba(255, 255, 255, 0.45) 50%, transparent 100%),
+        radial-gradient(2px 2px at 28% 42%, rgba(245, 197, 66, 0.4) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 46% 12%, rgba(255, 255, 255, 0.4) 50%, transparent 100%),
+        radial-gradient(2.5px 2.5px at 67% 28%, rgba(255, 255, 255, 0.35) 50%, transparent 100%),
+        radial-gradient(2px 2px at 84% 16%, rgba(245, 197, 66, 0.42) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 92% 48%, rgba(255, 255, 255, 0.35) 50%, transparent 100%),
+        radial-gradient(2px 2px at 18% 68%, rgba(223, 30, 38, 0.35) 50%, transparent 100%),
+        radial-gradient(2px 2px at 74% 72%, rgba(255, 255, 255, 0.3) 50%, transparent 100%);
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 52px 0 44px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.15rem, 5.2vw, 3.85rem);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      line-height: 1.08;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.65);
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25em;
+    }
+
+    .hero-title .gold {
+      color: var(--gold);
+    }
+
+    .club-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .club-dot {
+      width: 0.58em;
+      height: 0.58em;
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .club-dot.red {
+      background: radial-gradient(circle at 30% 30%, #ff4f57, var(--losc-red));
+    }
+
+    .club-dot.white {
+      background: radial-gradient(circle at 30% 30%, #ffffff, #d9e2ec);
+    }
+
+    .hero-subtitle {
+      margin-top: 14px;
+      font-size: clamp(1rem, 1.8vw, 1.15rem);
+      color: var(--slate);
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .included-pill {
+      margin-top: 22px;
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      background: rgba(11, 21, 43, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #e2e8f0;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .included-badge {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      padding: 2px 10px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+    }
+
+    /* =====================================================================
+       4. GRILLE DES 3 CARTES DE MATCH
+       ===================================================================== */
+    .matches-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+      align-items: stretch;
+      margin-top: 16px;
+    }
+
+    .match-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, rgba(19, 33, 61, 0.96) 0%, rgba(13, 23, 44, 0.98) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-lg);
+      padding: 26px 22px 22px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .match-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(245, 197, 66, 0.45);
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.55), 0 0 28px rgba(245, 197, 66, 0.15);
+    }
+
+    /* Carte centrale mise en avant (Le Choc de Ligue 1) */
+    .match-card.featured {
+      background: linear-gradient(180deg, #d81921 0%, #a50f16 58%, #850b11 100%);
+      border: 2px solid var(--gold);
+      box-shadow: var(--shadow-gold);
+      transform: translateY(-12px);
+      z-index: 3;
+    }
+
+    .match-card.featured:hover {
+      transform: translateY(-20px);
+      box-shadow: 0 0 50px rgba(245, 197, 66, 0.52), 0 28px 65px rgba(184, 18, 27, 0.55);
+    }
+
+    .floating-badge {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, #ffe072 0%, var(--gold) 50%, var(--gold-dark) 100%);
+      color: var(--navy-950);
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 5px 16px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      white-space: nowrap;
+    }
+
+    /* Étiquette "TON CHOIX" quand sélectionné */
+    .chosen-ribbon {
+      display: none;
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: #10b981;
+      color: #052e16;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+    }
+
+    .match-card.is-chosen {
+      outline: 3px solid #10b981;
+      outline-offset: 2px;
+    }
+
+    .match-card.is-chosen .chosen-ribbon {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .comp-pill {
+      align-self: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(7, 14, 29, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 6px;
+    }
+
+    .match-card.featured .comp-pill {
+      background: rgba(7, 14, 29, 0.45);
+      border-color: rgba(245, 197, 66, 0.4);
+      color: var(--white);
+    }
+
+    /* Bloc écussons */
+    .versus-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 22px 0 18px;
+      padding: 0 6px;
+    }
+
+    .team-block {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .team-crest {
+      width: 68px;
+      height: 74px;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.45));
+      transition: transform 0.25s ease;
+    }
+
+    .match-card:hover .team-crest {
+      transform: scale(1.06);
+    }
+
+    .team-name {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--white);
+      line-height: 1.15;
+    }
+
+    .vs-badge {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.72);
+      padding: 0 4px;
+      transform: translateY(-10px);
+    }
+
+    .match-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+      margin-bottom: 16px;
+    }
+
+    .match-date {
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .match-stadium {
+      text-align: center;
+      font-size: 0.85rem;
+      font-style: italic;
+      color: rgba(255, 255, 255, 0.8);
+      margin-top: 2px;
+      margin-bottom: 16px;
+    }
+
+    .match-highlights {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 22px;
+      padding: 0 4px;
+      flex-grow: 1;
+    }
+
+    .match-highlights li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: #f1f5f9;
+      line-height: 1.4;
+    }
+
+    .bullet-diamond {
+      width: 7px;
+      height: 7px;
+      margin-top: 6px;
+      flex-shrink: 0;
+      transform: rotate(45deg);
+      background: var(--losc-red);
+      box-shadow: 0 0 8px rgba(223, 30, 38, 0.6);
+    }
+
+    .match-card.featured .bullet-diamond {
+      background: var(--gold);
+      box-shadow: 0 0 8px rgba(245, 197, 66, 0.6);
+    }
+
+    .match-highlights strong {
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    /* Boutons d'action */
+    .btn-select {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--white);
+      background: linear-gradient(135deg, var(--losc-red) 0%, var(--losc-red-dark) 100%);
+      box-shadow: 0 8px 20px rgba(223, 30, 38, 0.35);
+      transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-select:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(223, 30, 38, 0.48);
+    }
+
+    .btn-select:active {
+      transform: translateY(0);
+    }
+
+    .match-card.featured .btn-select {
+      background: linear-gradient(135deg, #ffe27a 0%, var(--gold) 50%, var(--gold-dark) 100%);
+      color: var(--navy-950);
+      box-shadow: 0 8px 22px rgba(245, 197, 66, 0.35);
+    }
+
+    .match-card.featured .btn-select:hover {
+      box-shadow: 0 12px 28px rgba(245, 197, 66, 0.55);
+    }
+
+    .card-tariff {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.75);
+      font-weight: 500;
+    }
+
+    /* =====================================================================
+       5. FOOTER
+       ===================================================================== */
+    .footer {
+      border-top: 2px solid rgba(223, 30, 38, 0.65);
+      background: var(--navy-950);
+      padding: 28px 20px 32px;
+      text-align: center;
+    }
+
+    .footer-gold {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .footer-sub {
+      margin-top: 6px;
+      font-size: 0.88rem;
+      color: var(--slate);
+    }
+
+    .footer-fine {
+      margin-top: 8px;
+      font-size: 0.76rem;
+      color: var(--slate-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-reset-demo {
+      font-size: 0.75rem;
+      color: var(--slate-muted);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.2s ease;
+    }
+
+    .btn-reset-demo:hover {
+      color: var(--gold);
+    }
+
+    /* =====================================================================
+       6. MODALE (Confirmation & E-Billet)
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 9, 20, 0.84);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 760px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #132240 0%, #0b152b 100%);
+      border: 1px solid rgba(245, 197, 66, 0.4);
+      border-radius: 20px;
+      padding: 28px 26px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+      position: relative;
+      transform: scale(0.95) translateY(10px);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.open .modal-dialog {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--slate);
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .modal-close:hover {
+      background: rgba(223, 30, 38, 0.25);
+      color: var(--white);
+    }
+
+    .confirm-title {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-align: center;
+    }
+
+    .confirm-sub {
+      text-align: center;
+      color: var(--slate);
+      font-size: 0.95rem;
+      margin-top: 6px;
+    }
+
+    .confirm-summary {
+      margin: 22px 0;
+      padding: 18px;
+      border-radius: 14px;
+      background: rgba(7, 14, 29, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .confirm-match-line {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      text-align: center;
+      color: var(--white);
+      letter-spacing: 0.03em;
+    }
+
+    .confirm-date-line {
+      text-align: center;
+      font-family: var(--font-display);
+      color: var(--gold);
+      font-size: 1rem;
+      margin-top: 4px;
+    }
+
+    .confirm-meta-grid {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+
+    .confirm-meta-item {
+      background: rgba(19, 33, 61, 0.7);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      color: var(--slate);
+    }
+
+    .confirm-meta-item strong {
+      display: block;
+      color: var(--white);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 2px;
+    }
+
+    .confirm-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-cancel {
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--slate);
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-cancel:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--white);
+    }
+
+    .btn-confirm {
+      padding: 12px 26px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #ffe27a 0%, var(--gold) 50%, var(--gold-dark) 100%);
+      color: var(--navy-950);
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      box-shadow: 0 8px 22px rgba(245, 197, 66, 0.35);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-confirm:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    /* =====================================================================
+       E-BILLET CADEAU OFFICIEL
+       ===================================================================== */
+    .ticket-header-msg {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .ticket-header-msg h2 {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .ticket-header-msg p {
+      font-size: 0.92rem;
+      color: var(--slate);
+    }
+
+    .e-ticket {
+      display: grid;
+      grid-template-columns: 112px 1fr 164px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #d81921 0%, #9b0e15 55%, #0b152b 100%);
+      border: 2px solid var(--gold);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+      color: var(--white);
+      position: relative;
+    }
+
+    .ticket-stub-left {
+      background: var(--white);
+      color: var(--navy-900);
+      padding: 12px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      border-right: 2px dashed rgba(11, 21, 43, 0.35);
+      text-align: center;
+    }
+
+    .stub-label {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--losc-red);
+    }
+
+    .stub-meta {
+      font-size: 0.68rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--navy-900);
+    }
+
+    .ticket-main {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .ticket-comp {
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .ticket-match {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.8vw, 1.9rem);
+      font-weight: 700;
+      line-height: 1.1;
+      text-transform: uppercase;
+      margin: 6px 0 4px;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    .ticket-date {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .ticket-stadium {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.88);
+      margin-top: 8px;
+      font-weight: 600;
+    }
+
+    .ticket-badges {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .ticket-badges .tariff {
+      color: var(--gold);
+    }
+
+    .ticket-stub-right {
+      background: var(--white);
+      color: var(--navy-900);
+      padding: 14px 12px;
+      border-left: 2px dashed rgba(11, 21, 43, 0.35);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 0.72rem;
+    }
+
+    .stub-right-title {
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--navy-900);
+      text-align: center;
+      border-bottom: 2px solid var(--losc-red);
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+    }
+
+    .stub-right-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: #1e293b;
+      line-height: 1.25;
+    }
+
+    .stub-right-list strong {
+      color: var(--losc-red-dark);
+      display: block;
+    }
+
+    .ticket-serial {
+      margin-top: 8px;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      background: #f1f5f9;
+      padding: 4px 6px;
+      border-radius: 6px;
+    }
+
+    .ticket-actions {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .btn-ticket-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-ticket-action:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    .btn-copy {
+      background: var(--gold);
+      color: var(--navy-950);
+    }
+
+    .btn-whatsapp {
+      background: #22c55e;
+      color: #052e16;
+    }
+
+    .btn-print {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-change {
+      background: rgba(223, 30, 38, 0.18);
+      color: #fecaca;
+      border: 1px solid rgba(223, 30, 38, 0.45);
+    }
+
+    /* Utilitaire caché */
+    .hidden {
+      display: none !important;
+    }
+
+    /* =====================================================================
+       RESPONSIVE (Tablette & Mobile)
+       ===================================================================== */
+    @media (max-width: 980px) {
+      .matches-grid {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .match-card.featured {
+        transform: none;
+        order: -1; /* Met le choc PSG en premier sur mobile */
+      }
+
+      .match-card.featured:hover {
+        transform: translateY(-6px);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .navbar-inner {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .brand-title {
+        font-size: 1.05rem;
+      }
+
+      .e-ticket {
+        grid-template-columns: 1fr;
+      }
+
+      .ticket-stub-left {
+        border-right: none;
+        border-bottom: 2px dashed rgba(11, 21, 43, 0.35);
+        flex-direction: row;
+        justify-content: space-around;
+      }
+
+      .ticket-stub-right {
+        border-left: none;
+        border-top: 2px dashed rgba(11, 21, 43, 0.35);
+      }
+
+      .ticket-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-dialog {
+        padding: 22px 16px;
+      }
+    }
+
+    /* =====================================================================
+       IMPRESSION (A4 propre uniquement sur le billet)
+       ===================================================================== */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+
+      .top-banner,
+      .navbar,
+      .stadium-stage,
+      .footer,
+      #confetti-canvas,
+      .modal-close,
+      .ticket-actions,
+      .ticket-header-msg p {
+        display: none !important;
+      }
+
+      .modal-backdrop {
+        position: static !important;
+        background: none !important;
+        opacity: 1 !important;
+        padding: 0 !important;
+      }
+
+      .modal-dialog {
+        max-width: 100% !important;
+        max-height: none !important;
+        background: none !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        transform: none !important;
+      }
+
+      .ticket-header-msg h2 {
+        color: #0b152b !important;
+        margin-bottom: 12px;
+      }
+
+      .e-ticket {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Canvas des confettis -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- 1. BANDEAU SUPÉRIEUR ROUGE -->
+  <div class="top-banner">
+    <span class="star">★</span> JOYEUX NOËL ! <span class="star">★</span> • BON POUR 1 MATCH DU LOSC AU CHOIX (TOI &amp; MOI)
+  </div>
+
+  <!-- 2. BARRE DE NAVIGATION -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div class="brand">
+        <!-- Écusson SVG géométrique inspiré du LOSC -->
+        <svg class="brand-crest" viewBox="0 0 100 112" xmlns="http://www.w3.org/2000/svg" aria-label="Écusson LOSC">
+          <path d="M50 4 L94 22 L84 78 L50 108 L16 78 L6 22 Z" fill="#0B152B" stroke="#FFFFFF" stroke-width="3.5"/>
+          <path d="M50 10 L88 26 L79 75 L50 101 L21 75 L12 26 Z" fill="#DF1E26"/>
+          <path d="M50 16 L82 30 L74 71 L50 94 L26 71 L18 30 Z" fill="#0B152B"/>
+          <!-- Silhouette stylisée du Dogue -->
+          <path d="M36 62 C36 47 44 35 56 31 L62 24 L65 34 C70 36 74 42 74 49 C74 52 70 55 64 56 L62 63 C55 65 44 65 36 62 Z" fill="#FFFFFF"/>
+          <path d="M53 40 L57 42 L54 45 Z" fill="#0B152B"/>
+          <path d="M39 58 L62 61 L59 69 L39 67 Z" fill="#DF1E26"/>
+          <rect x="24" y="69" width="52" height="16" rx="3" fill="#DF1E26"/>
+          <text x="50" y="81.5" text-anchor="middle" font-family="Oswald, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF" letter-spacing="1.2">LOSC</text>
+        </svg>
+        <div class="brand-title">
+          LE CADEAU DES DOGUES <span>• ÉDITION SPÉCIALE NOËL</span>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <button id="status-pill" class="status-pill" type="button" title="Statut de ton cadeau">
+          <span>🎟️</span>
+          <span id="status-pill-text">1 CADEAU DISPONIBLE • COMPTE FRÉROT</span>
+        </button>
+        <button id="gift-shortcut-btn" class="gift-icon-btn" type="button" aria-label="Voir mon billet cadeau" title="Voir mon billet cadeau">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="8" width="18" height="4" rx="1"></rect>
+            <path d="M12 8v13"></path>
+            <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path>
+            <path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. SECTION HERO + GRILLE DES MATCHS SUR FOND STADE -->
+  <main class="stadium-stage">
+    <div class="spotlight left"></div>
+    <div class="spotlight right"></div>
+    <div class="snow-layer"></div>
+
+    <!-- Décor stade vectoriel (tribunes + pelouse subtile) -->
+    <svg class="stadium-bg-svg" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="pitchGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0d2a1c" stop-opacity="0"/>
+          <stop offset="100%" stop-color="#0c2618" stop-opacity="0.72"/>
+        </linearGradient>
+      </defs>
+      <!-- Arcs des tribunes -->
+      <path d="M0 430 Q720 310 1440 430 L1440 820 L0 820 Z" fill="rgba(7, 14, 29, 0.55)"/>
+      <path d="M0 490 Q720 385 1440 490" stroke="rgba(255,255,255,0.06)" stroke-width="2" fill="none"/>
+      <path d="M0 540 Q720 445 1440 540" stroke="rgba(223,30,38,0.14)" stroke-width="3" fill="none"/>
+      <!-- Pelouse au bas -->
+      <rect x="0" y="640" width="1440" height="180" fill="url(#pitchGrad)"/>
+      <line x1="0" y1="690" x2="1440" y2="690" stroke="rgba(255,255,255,0.07)" stroke-width="2"/>
+      <ellipse cx="720" cy="760" rx="180" ry="38" stroke="rgba(255,255,255,0.07)" stroke-width="2" fill="none"/>
+    </svg>
+
+    <div class="container">
+      <section class="hero">
+        <h1 class="hero-title">
+          <span>ALORS, ON VA VOIR</span>
+          <span class="gold">QUEL MATCH ?</span>
+          <span class="club-dots" aria-hidden="true">
+            <span class="club-dot red"></span>
+            <span class="club-dot white"></span>
+          </span>
+        </h1>
+        <p class="hero-subtitle">
+          Choisis ton affiche parmi les 3 proposées ci-dessous, valide ton choix et on réserve nos billets !
+        </p>
+        <div class="included-pill">
+          <span class="included-badge">INCLUS :</span>
+          <span>2 PLACES • TRIBUNE LATÉRALE • STADE PIERRE MAUROY • BIÈRE &amp; FRITES EN AVANT-MATCH • 100% CADEAU FRÉROT (0€ POUR TOI)</span>
+        </div>
+      </section>
+
+      <!-- 4. GRILLE DES 3 MATCHS (Injectée proprement via la constante MATCHES) -->
+      <section id="matches-grid" class="matches-grid" aria-label="Liste des matchs proposés"></section>
+    </div>
+  </main>
+
+  <!-- 5. FOOTER -->
+  <footer class="footer">
+    <div class="footer-gold">
+      ★ UNE SOIRÉE ENTRE FRÈRES AU STADE • CLIQUE SUR TON MATCH ET ON RÉSERVE ! ★
+    </div>
+    <div class="footer-sub">
+      Valable pour 2 personnes (Toi &amp; Moi) • Stade Pierre Mauroy - Villeneuve-d'Ascq • Fait avec ❤️ pour mon frérot
+    </div>
+    <div class="footer-fine">
+      <span>Plateforme cadeau privée • Réservation garantie à 100%</span>
+      <button id="reset-choice-btn" class="btn-reset-demo" type="button">Réinitialiser le choix</button>
+    </div>
+  </footer>
+
+  <!-- 6. MODALE (Étape 1 : Confirmation / Étape 2 : E-Billet officiel) -->
+  <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <button id="modal-close-btn" class="modal-close" type="button" aria-label="Fermer">✕</button>
+
+      <!-- Étape Confirmation -->
+      <div id="modal-step-confirm">
+        <h2 id="modal-title" class="confirm-title">Tu valides ce match pour nous deux ?</h2>
+        <p class="confirm-sub">Une fois validé, ton E-Billet Cadeau souvenir sera généré immédiatement !</p>
+
+        <div class="confirm-summary">
+          <div id="confirm-match-line" class="confirm-match-line"></div>
+          <div id="confirm-date-line" class="confirm-date-line"></div>
+          <div id="confirm-meta-grid" class="confirm-meta-grid"></div>
+        </div>
+
+        <div class="confirm-actions">
+          <button id="btn-cancel-confirm" class="btn-cancel" type="button">Non, je réfléchis encore</button>
+          <button id="btn-final-confirm" class="btn-confirm" type="button">OUI, JE VALIDE CE MATCH ! 🎟️</button>
+        </div>
+      </div>
+
+      <!-- Étape E-Billet -->
+      <div id="modal-step-ticket" class="hidden">
+        <div class="ticket-header-msg">
+          <h2>🎉 C'est validé frérot ! Voici ton billet</h2>
+          <p>Envoie-moi ton choix sur WhatsApp ou copie le message pour qu'on réserve nos places.</p>
+        </div>
+
+        <article class="e-ticket" id="e-ticket-card">
+          <!-- Souche gauche (Code-barres + QR Code) -->
+          <div class="ticket-stub-left">
+            <div class="stub-label" id="ticket-option-label">OPTION 1</div>
+            <!-- QR Code décoratif SVG propre -->
+            <svg width="64" height="64" viewBox="0 0 21 21" xmlns="http://www.w3.org/2000/svg" aria-label="QR Code décoratif">
+              <rect width="21" height="21" fill="#ffffff"/>
+              <path d="M1 1h7v7H1V1zm1 1v5h5V2H2zm1 1h3v3H3V3zM13 1h7v7h-7V1zm1 1v5h5V2h-5zm1 1h3v3h-3V3zM1 13h7v7H1v-7zm1 1v5h5v-5H2zm1 1h3v3H3v-3zM10 2h1v3h-1V2zm0 5h2v2h-2V7zm-2 3h3v1H8v-1zm5-1h1v2h-1V9zm2 1h3v1h-3v-1zm-4 2h2v3h-2v-3zm4 1h2v2h-2v-2zm3 0h2v1h-2v-1zm-2 3h4v2h-4v-2zm-5 1h3v2H9v-2zm3-2h1v2h-1v-2z" fill="#0B152B"/>
+            </svg>
+            <!-- Code-barres SVG -->
+            <svg width="82" height="22" viewBox="0 0 82 22" xmlns="http://www.w3.org/2000/svg" aria-label="Code-barres">
+              <rect x="0" y="0" width="2" height="22" fill="#0B152B"/><rect x="4" y="0" width="1" height="22" fill="#0B152B"/>
+              <rect x="7" y="0" width="3" height="22" fill="#0B152B"/><rect x="12" y="0" width="2" height="22" fill="#0B152B"/>
+              <rect x="16" y="0" width="1" height="22" fill="#0B152B"/><rect x="19" y="0" width="4" height="22" fill="#0B152B"/>
+              <rect x="25" y="0" width="2" height="22" fill="#0B152B"/><rect x="29" y="0" width="1" height="22" fill="#0B152B"/>
+              <rect x="33" y="0" width="3" height="22" fill="#0B152B"/><rect x="38" y="0" width="1" height="22" fill="#0B152B"/>
+              <rect x="41" y="0" width="2" height="22" fill="#0B152B"/><rect x="46" y="0" width="3" height="22" fill="#0B152B"/>
+              <rect x="51" y="0" width="1" height="22" fill="#0B152B"/><rect x="54" y="0" width="4" height="22" fill="#0B152B"/>
+              <rect x="60" y="0" width="2" height="22" fill="#0B152B"/><rect x="64" y="0" width="1" height="22" fill="#0B152B"/>
+              <rect x="67" y="0" width="3" height="22" fill="#0B152B"/><rect x="72" y="0" width="2" height="22" fill="#0B152B"/>
+              <rect x="76" y="0" width="1" height="22" fill="#0B152B"/><rect x="79" y="0" width="3" height="22" fill="#0B152B"/>
+            </svg>
+            <div class="stub-meta">
+              2 PLACES<br/>TOI + MOI<br/>TRIBUNE LATÉRALE
+            </div>
+          </div>
+
+          <!-- Corps central du billet -->
+          <div class="ticket-main">
+            <div>
+              <div class="ticket-comp" id="ticket-comp"></div>
+              <div class="ticket-match" id="ticket-match"></div>
+              <div class="ticket-date" id="ticket-date"></div>
+              <div class="ticket-stadium">STADE PIERRE MAUROY • DÉCATHLON ARENA</div>
+            </div>
+            <div class="ticket-badges">
+              <div>BON POUR 2 PLACES (TOI + MOI) • TRIBUNE LATÉRALE</div>
+              <div class="tariff">TARIF : 100% CADEAU FRÉROT</div>
+            </div>
+          </div>
+
+          <!-- Souche droite (Infos Matchday) -->
+          <div class="ticket-stub-right">
+            <div>
+              <div class="stub-right-title">★ INFOS MATCHDAY ★</div>
+              <ul class="stub-right-list" id="ticket-info-list"></ul>
+            </div>
+            <div class="ticket-serial" id="ticket-serial"></div>
+          </div>
+        </article>
+
+        <div class="ticket-actions">
+          <button id="btn-copy-msg" class="btn-ticket-action btn-copy" type="button">📋 Copier mon message de choix</button>
+          <a id="btn-whatsapp" class="btn-ticket-action btn-whatsapp" target="_blank" rel="noopener noreferrer" href="#">💬 Envoyer sur WhatsApp</a>
+          <button id="btn-print-ticket" class="btn-ticket-action btn-print" type="button">🖨️ Imprimer ce billet</button>
+          <button id="btn-change-match" class="btn-ticket-action btn-change" type="button">↩️ Changer de match</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       CONFIGURATION FACILE À MODIFIER (Dates, adversaires, textes, etc.)
+       ===================================================================== */
+    const STORAGE_KEY = 'losc_cadeau_frerot_selection_v1';
+
+    const MATCHES = [
+      {
+        id: 'slovan',
+        featured: false,
+        badge: '',
+        competition: '★ UEFA CHAMPIONS LEAGUE • J7',
+        opponent: 'ŠK SLOVAN BRATISLAVA',
+        opponentShort: 'SLOVAN',
+        crestType: 'slovan',
+        date: 'MARDI 19 JANVIER 2027 • 21H00',
+        stadium: 'Stade Pierre Mauroy • Décathlon Arena',
+        highlights: [
+          { label: 'Enjeu', text: 'Course à la qualification en C1 !' },
+          { label: 'Toit', text: 'Stade couvert & chauffé' },
+          { label: 'Ambiance', text: 'Grand match de gala européen !' }
+        ],
+        ticketOption: 'OPTION 1 - C1',
+        ticketSerial: 'N°001 / C1 - 19 JANV. 2027',
+        matchday: [
+          { label: 'RDV', value: 'Arrivée 19h20 au stade' },
+          { label: 'Avant-match', value: 'Frites & bière au stade' },
+          { label: 'Confort', value: 'Toit fermé & chauffé' }
+        ]
+      },
+      {
+        id: 'psg',
+        featured: true,
+        badge: '🔥 LE CHOC DE LIGUE 1',
+        competition: '🔥 LIGUE 1 McDONALD\'S • J17',
+        opponent: 'PARIS SAINT-GERMAIN',
+        opponentShort: 'PSG',
+        crestType: 'psg',
+        date: 'SAMEDI 23 JANVIER 2027 • 17H15',
+        stadium: 'Stade Pierre Mauroy • Décathlon Arena',
+        highlights: [
+          { label: 'Enjeu', text: 'Choc au sommet du championnat !' },
+          { label: 'Horaire', text: 'Idéal pour l\'avant-match du samedi' },
+          { label: 'Ambiance', text: 'Tribune en feu, grosse ferveur !' }
+        ],
+        ticketOption: 'OPTION 2 - L1',
+        ticketSerial: 'N°002 / L1 - 23 JANV. 2027',
+        matchday: [
+          { label: 'Avant-match', value: 'Ambiance festive dès 15h' },
+          { label: 'Tribune', value: 'Grosse ferveur des Dogues !' },
+          { label: 'Horaire', value: 'Parfait pour le samedi soir' }
+        ]
+      },
+      {
+        id: 'rennes',
+        featured: false,
+        badge: '',
+        competition: '⚡ LIGUE 1 McDONALD\'S • J26',
+        opponent: 'STADE RENNAIS FC',
+        opponentShort: 'SRFC',
+        crestType: 'rennes',
+        date: 'SAMEDI 3 AVRIL 2027 • HORAIRE À CONFIRMER',
+        stadium: 'Stade Pierre Mauroy • Décathlon Arena',
+        highlights: [
+          { label: 'Enjeu', text: 'Course décisive aux places européennes !' },
+          { label: 'Duel', text: 'Gros affrontement de Ligue 1' },
+          { label: 'Bilan', text: 'Avantage LOSC (2V, 3N, 0D récents)' }
+        ],
+        ticketOption: 'OPTION 3 - L1',
+        ticketSerial: 'N°003 / L1 - 03 AVRIL 2027',
+        matchday: [
+          { label: 'Duel', value: 'Choc pour l\'Europe !' },
+          { label: 'Bilan', value: 'Avantage LOSC (2V, 3N, 0D)' },
+          { label: 'Horaire', value: 'À confirmer selon diffuseur' }
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       GÉNÉRATEUR D'ÉCUSSONS SVG PROPRES (Aucune image externe)
+       ===================================================================== */
+    function getLoscCrestSVG() {
+      return `
+        <svg class="team-crest" viewBox="0 0 100 112" xmlns="http://www.w3.org/2000/svg" aria-label="LOSC Lille">
+          <path d="M50 4 L94 22 L84 78 L50 108 L16 78 L6 22 Z" fill="#0B152B" stroke="#FFFFFF" stroke-width="3.5"/>
+          <path d="M50 10 L88 26 L79 75 L50 101 L21 75 L12 26 Z" fill="#DF1E26"/>
+          <path d="M50 16 L82 30 L74 71 L50 94 L26 71 L18 30 Z" fill="#0B152B"/>
+          <path d="M36 62 C36 47 44 35 56 31 L62 24 L65 34 C70 36 74 42 74 49 C74 52 70 55 64 56 L62 63 C55 65 44 65 36 62 Z" fill="#FFFFFF"/>
+          <path d="M53 40 L57 42 L54 45 Z" fill="#0B152B"/>
+          <path d="M39 58 L62 61 L59 69 L39 67 Z" fill="#DF1E26"/>
+          <rect x="24" y="69" width="52" height="16" rx="3" fill="#DF1E26"/>
+          <text x="50" y="81.5" text-anchor="middle" font-family="Oswald, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF" letter-spacing="1.2">LOSC</text>
+        </svg>`;
+    }
+
+    function getOpponentCrestSVG(type) {
+      if (type === 'slovan') {
+        return `
+          <svg class="team-crest" viewBox="0 0 100 112" xmlns="http://www.w3.org/2000/svg" aria-label="ŠK Slovan Bratislava">
+            <path d="M50 6 L92 20 L84 74 C80 92 64 102 50 108 C36 102 20 92 16 74 L8 20 Z" fill="#FFFFFF" stroke="#0B152B" stroke-width="3"/>
+            <path d="M50 12 L86 24 L79 72 C75 87 62 96 50 101 C38 96 25 87 21 72 L14 24 Z" fill="#0284C7"/>
+            <rect x="20" y="42" width="60" height="22" rx="4" fill="#FFFFFF"/>
+            <text x="50" y="57.5" text-anchor="middle" font-family="Oswald, Arial, sans-serif" font-size="13" font-weight="700" fill="#0369A1" letter-spacing="0.8">SLOVAN</text>
+            <path d="M50 22 L53 29 L60 29 L54 33 L56 40 L50 36 L44 40 L46 33 L40 29 L47 29 Z" fill="#F5C542"/>
+          </svg>`;
+      }
+      if (type === 'psg') {
+        return `
+          <svg class="team-crest" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Paris Saint-Germain">
+            <circle cx="50" cy="50" r="46" fill="#FFFFFF"/>
+            <circle cx="50" cy="50" r="42" fill="#004170"/>
+            <circle cx="50" cy="50" r="29" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.8"/>
+            <!-- Tour stylisée -->
+            <path d="M50 23 L54 44 L64 68 L56 68 L50 56 L44 68 L36 68 L46 44 Z" fill="#DA291C"/>
+            <path d="M44 50 H56" stroke="#FFFFFF" stroke-width="2.5"/>
+            <text x="50" y="84" text-anchor="middle" font-family="Oswald, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF" letter-spacing="1.4">PSG</text>
+          </svg>`;
+      }
+      // Stade Rennais FC
+      return `
+        <svg class="team-crest" viewBox="0 0 100 112" xmlns="http://www.w3.org/2000/svg" aria-label="Stade Rennais FC">
+          <path d="M16 14 H84 V66 C84 86 68 98 50 108 C32 98 16 86 16 66 Z" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+          <path d="M21 19 H50 V102 C36 93 21 82 21 64 Z" fill="#DC2626"/>
+          <path d="M50 19 H79 V64 C79 82 64 93 50 102 Z" fill="#111827"/>
+          <rect x="24" y="42" width="52" height="24" rx="4" fill="#FFFFFF"/>
+          <text x="50" y="59" text-anchor="middle" font-family="Oswald, Arial, sans-serif" font-size="14" font-weight="700" fill="#111827" letter-spacing="1">SRFC</text>
+        </svg>`;
+    }
+
+    /* =====================================================================
+       ÉTAT & RÉFÉRENCES DOM
+       ===================================================================== */
+    let pendingMatch = null;
+    let selectedMatchId = localStorage.getItem(STORAGE_KEY) || null;
+
+    const gridEl = document.getElementById('matches-grid');
+    const statusPillEl = document.getElementById('status-pill');
+    const statusPillTextEl = document.getElementById('status-pill-text');
+    const giftShortcutBtn = document.getElementById('gift-shortcut-btn');
+    const resetBtn = document.getElementById('reset-choice-btn');
+
+    const modalBackdrop = document.getElementById('modal-backdrop');
+    const modalCloseBtn = document.getElementById('modal-close-btn');
+    const stepConfirm = document.getElementById('modal-step-confirm');
+    const stepTicket = document.getElementById('modal-step-ticket');
+
+    const confirmMatchLine = document.getElementById('confirm-match-line');
+    const confirmDateLine = document.getElementById('confirm-date-line');
+    const confirmMetaGrid = document.getElementById('confirm-meta-grid');
+    const btnCancelConfirm = document.getElementById('btn-cancel-confirm');
+    const btnFinalConfirm = document.getElementById('btn-final-confirm');
+
+    const ticketOptionLabel = document.getElementById('ticket-option-label');
+    const ticketComp = document.getElementById('ticket-comp');
+    const ticketMatch = document.getElementById('ticket-match');
+    const ticketDate = document.getElementById('ticket-date');
+    const ticketInfoList = document.getElementById('ticket-info-list');
+    const ticketSerial = document.getElementById('ticket-serial');
+
+    const btnCopyMsg = document.getElementById('btn-copy-msg');
+    const btnWhatsapp = document.getElementById('btn-whatsapp');
+    const btnPrintTicket = document.getElementById('btn-print-ticket');
+    const btnChangeMatch = document.getElementById('btn-change-match');
+
+    /* =====================================================================
+       RENDU DES CARTES & STATUT
+       ===================================================================== */
+    function renderMatches() {
+      gridEl.innerHTML = MATCHES.map((m) => {
+        const isChosen = m.id === selectedMatchId;
+        const bullets = m.highlights.map((h) => `
+          <li>
+            <span class="bullet-diamond"></span>
+            <span><strong>${h.label} :</strong> ${h.text}</span>
+          </li>
+        `).join('');
+
+        return `
+          <article class="match-card ${m.featured ? 'featured' : ''} ${isChosen ? 'is-chosen' : ''}" data-id="${m.id}">
+            ${m.badge ? `<div class="floating-badge">${m.badge}</div>` : ''}
+            <div class="chosen-ribbon">✓ TON CHOIX</div>
+
+            <div class="comp-pill">${m.competition}</div>
+
+            <div class="versus-row">
+              <div class="team-block">
+                ${getLoscCrestSVG()}
+                <span class="team-name">LOSC LILLE</span>
+              </div>
+              <div class="vs-badge">VS</div>
+              <div class="team-block">
+                ${getOpponentCrestSVG(m.crestType)}
+                <span class="team-name">${m.opponent}</span>
+              </div>
+            </div>
+
+            <div class="match-divider"></div>
+
+            <div class="match-date">${m.date}</div>
+            <div class="match-stadium">${m.stadium}</div>
+
+            <ul class="match-highlights">${bullets}</ul>
+
+            <button class="btn-select" type="button" data-select="${m.id}">
+              ${isChosen ? 'VOIR MON BILLET 🎟️' : 'SÉLECTIONNER CE MATCH 🎟️'}
+            </button>
+            <div class="card-tariff">Tarif : 100% Cadeau Frérot</div>
+          </article>
+        `;
+      }).join('');
+
+      // Écouteurs sur les boutons de chaque carte
+      gridEl.querySelectorAll('[data-select]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const match = MATCHES.find((m) => m.id === btn.dataset.select);
+          if (!match) return;
+          if (selectedMatchId === match.id) {
+            openTicketModal(match);
+          } else {
+            openConfirmModal(match);
+          }
+        });
+      });
+
+      updateStatusPill();
+    }
+
+    function updateStatusPill() {
+      const chosen = MATCHES.find((m) => m.id === selectedMatchId);
+      if (chosen) {
+        statusPillEl.classList.add('selected');
+        statusPillTextEl.textContent = `MATCH SÉLECTIONNÉ : LOSC vs ${chosen.opponentShort} ✓`;
+      } else {
+        statusPillEl.classList.remove('selected');
+        statusPillTextEl.textContent = '1 CADEAU DISPONIBLE • COMPTE FRÉROT';
+      }
+    }
+
+    /* =====================================================================
+       MODALE : CONFIRMATION & E-BILLET
+       ===================================================================== */
+    function openBackdrop() {
+      modalBackdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function openConfirmModal(match) {
+      pendingMatch = match;
+      stepTicket.classList.add('hidden');
+      stepConfirm.classList.remove('hidden');
+
+      confirmMatchLine.textContent = `LOSC LILLE vs ${match.opponent}`;
+      confirmDateLine.textContent = match.date;
+      confirmMetaGrid.innerHTML = match.matchday.map((info) => `
+        <div class="confirm-meta-item">
+          <strong>${info.label}</strong>
+          ${info.value}
+        </div>
+      `).join('');
+
+      openBackdrop();
+    }
+
+    function getShareMessage(match) {
+      return `Joyeux Noël frérot ! 🎁🔥\nJ'ai choisi mon match pour notre cadeau LOSC :\n\n⚽ LOSC LILLE vs ${match.opponent}\n📅 ${match.date}\n🏟️ Stade Pierre Mauroy - Décathlon Arena\n🎟️ 2 Places (Toi & Moi) • Tribune Latérale\n\nOn réserve quand tu veux ! Allez le LOSC ! ❤️🤍`;
+    }
+
+    function openTicketModal(match) {
+      stepConfirm.classList.add('hidden');
+      stepTicket.classList.remove('hidden');
+
+      ticketOptionLabel.textContent = match.ticketOption;
+      ticketComp.textContent = match.competition;
+      ticketMatch.textContent = `LOSC LILLE vs ${match.opponent}`;
+      ticketDate.textContent = match.date;
+      ticketSerial.textContent = match.ticketSerial;
+
+      ticketInfoList.innerHTML = match.matchday.map((info) => `
+        <li><strong>${info.label} :</strong> ${info.value}</li>
+      `).join('');
+
+      const msg = getShareMessage(match);
+      btnWhatsapp.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      btnCopyMsg.textContent = '📋 Copier mon message de choix';
+
+      openBackdrop();
+    }
+
+    // Validation finale du match
+    btnFinalConfirm.addEventListener('click', () => {
+      if (!pendingMatch) return;
+      selectedMatchId = pendingMatch.id;
+      localStorage.setItem(STORAGE_KEY, selectedMatchId);
+      renderMatches();
+      launchConfetti();
+      openTicketModal(pendingMatch);
+    });
+
+    // Actions de la modale
+    btnCancelConfirm.addEventListener('click', closeModal);
+    modalCloseBtn.addEventListener('click', closeModal);
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modalBackdrop.classList.contains('open')) closeModal();
+    });
+
+    // Actions sur le billet
+    btnCopyMsg.addEventListener('click', () => {
+      const match = MATCHES.find((m) => m.id === selectedMatchId);
+      if (!match) return;
+      const text = getShareMessage(match);
+
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        btnCopyMsg.textContent = '✅ Message copié !';
+        setTimeout(() => {
+          btnCopyMsg.textContent = '📋 Copier mon message de choix';
+        }, 2400);
+      } catch (err) {
+        btnCopyMsg.textContent = '❌ Copie impossible';
+      }
+      document.body.removeChild(temp);
+    });
+
+    btnPrintTicket.addEventListener('click', () => window.print());
+
+    btnChangeMatch.addEventListener('click', () => {
+      closeModal();
+      window.scrollTo({ top: document.getElementById('matches-grid').offsetTop - 90, behavior: 'smooth' });
+    });
+
+    // Raccourcis barre de navigation & reset
+    statusPillEl.addEventListener('click', () => {
+      const chosen = MATCHES.find((m) => m.id === selectedMatchId);
+      if (chosen) openTicketModal(chosen);
+    });
+
+    giftShortcutBtn.addEventListener('click', () => {
+      const chosen = MATCHES.find((m) => m.id === selectedMatchId);
+      if (chosen) {
+        openTicketModal(chosen);
+      } else {
+        document.getElementById('matches-grid').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+
+    resetBtn.addEventListener('click', () => {
+      selectedMatchId = null;
+      localStorage.removeItem(STORAGE_KEY);
+      renderMatches();
+    });
+
+    /* =====================================================================
+       ANIMATION DE CONFETTIS EN CANVAS (Couleurs LOSC)
+       ===================================================================== */
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#DF1E26', '#FFFFFF', '#0B152B', '#F5C542', '#FF4F57'];
+      const particles = Array.from({ length: 130 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height * 0.6,
+        w: 6 + Math.random() * 8,
+        h: 4 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speedY: 3 + Math.random() * 5,
+        speedX: (Math.random() - 0.5) * 4,
+        rot: Math.random() * 360,
+        rotSpeed: (Math.random() - 0.5) * 10
+      }));
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p) => {
+          p.y += p.speedY;
+          p.x += p.speedX;
+          p.rot += p.rotSpeed;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 180) {
+          requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      requestAnimationFrame(draw);
+    }
+
+    // Initialisation au chargement
+    renderMatches();
+  </script>
+</body>
+</html>
